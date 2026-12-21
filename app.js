@@ -723,7 +723,9 @@ document.addEventListener("click", e => {
   if (go) { e.preventDefault(); show(go.dataset.go); }
 });
 $("#settings").addEventListener("submit", e => { e.preventDefault(); startGame(false); });
-$("#settings").addEventListener("change", refreshHome);
+$("#settings").addEventListener("change", () => { saveJSON(SETTINGS_KEY, readSettings()); refreshHome(); });
+// 新しい版が出たとき、自動で読み込み直してよい画面か（update.js）。ホームだけ
+window.canReload = () => $("#screen-home").classList.contains("active");
 $("#btn-review").addEventListener("click", () => startGame(true));
 $("#btn-review2").addEventListener("click", () => startGame(true));
 $("#btn-next").addEventListener("click", nextQuestion);

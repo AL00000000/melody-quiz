@@ -61,3 +61,8 @@ python -m http.server 8765
 ## 公開
 
 `python tools/deploy_pages.py` で公開用ビルド（personal_only と未同梱の曲を除外）を作り、`gh-pages` ブランチに push します。GitHub Pages はこのブランチから配信されます。
+
+## 開いたままのページの自動更新
+
+`update.js` が3分おき（とタブに戻ったとき）に公開中のファイルを確かめ、中身が変わっていたら、ホームにいるときだけ自動で読み込み直す。版の番号などを手で上げる必要はなく、ふだんどおり公開すれば届く。
+読み込み直してよい画面は `window.canReload()` で決めている。`update.js` は shikiho-quiz・easy-hayaoshi-quiz・melody-quiz・flower-quiz で同じファイルなので、直すときは4つとも直す。

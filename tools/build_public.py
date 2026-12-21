@@ -7,7 +7,7 @@ DIST = os.path.join(ROOT, "dist")
 keep_local = "--keep-local-only" in sys.argv
 shutil.rmtree(DIST, ignore_errors=True)
 os.makedirs(os.path.join(DIST, "audio"))
-for f in ("index.html", "app.js", "style.css"):
+for f in ("index.html", "app.js", "update.js", "style.css"):
     shutil.copy(os.path.join(ROOT, f), DIST)
 db = json.load(open(os.path.join(ROOT, "songs.json"), encoding="utf-8"))
 out = []
